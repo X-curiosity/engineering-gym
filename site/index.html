@@ -8,8 +8,8 @@
   <meta name="referrer" content="no-referrer">
   <title>Engineering Gym</title>
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
   <header><div class="wrap bar">
@@ -29,7 +29,6 @@
       <div class="heroCopy">
         <div class="overline" data-icon="calendar"><span id="dates"></span></div>
         <h1>Weekly challenge</h1>
-        <p>7 new engineering puzzles every Monday.</p>
         <div class="heroActions">
           <button id="start" class="primary white"></button>
           <div class="meter"><div id="segments"></div><span id="total"></span></div>
@@ -46,13 +45,9 @@
         <label class="search" data-icon="search">
           <input type="search" id="query" aria-label="Search puzzles" maxlength="80" placeholder="Search puzzles…"><kbd>/</kbd>
         </label>
-        <label class="select" data-icon="layers"><select id="topic" aria-label="Topic"><option value="">All topics</option></select></label>
+        <label class="select" data-icon="layers"><select id="topic" aria-label="Subject"><option value="">All subjects</option></select></label>
         <label class="select" data-icon="bars"><select id="level" aria-label="Difficulty"><option value="">All difficulties</option></select></label>
         <label class="select" data-icon="status"><select id="status" aria-label="Status"><option value="">All statuses</option><option>Unsolved</option><option>Solved</option></select></label>
-        <div class="views">
-          <button aria-label="Grid view" title="Grid view" data-icon="grid" id="grid"></button>
-          <button aria-label="List view" title="List view" data-icon="list" id="list"></button>
-        </div>
       </div>
       <div id="cards"></div>
       <div id="empty" hidden></div>

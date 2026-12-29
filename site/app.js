@@ -1,9 +1,11 @@
 "use strict";
 const $ = id => document.getElementById(id);
-const topics = ["Energy", "Statistics", "Embedded Systems", "Nuclear Physics", "Information Theory"];
+const topics = ["Energy", "Statistics", "Embedded Systems", "Nuclear Physics", "Information Theory",
+  "Game Theory", "Economics", "Mathematics", "Electrical Engineering", "Mathematical Analysis",
+  "Linear Algebra", "Mechanics", "Thermodynamics", "Control Systems", "Signal Processing"];
 const difficulties = ["Easy", "Medium", "Hard", "Very difficult"];
 const colors = ["#12a276", "#f1a31c", "#f36839", "#cc3e84"];
-const illustrations = ["energy", "stats", "chip", "atom", "signal"];
+const symbols = ["energy","stats","chip","atom","signal","game","economy","math","circuit","analysis","matrix","gear","heat","control","wave"];
 const paths = {
   library:"M4 4v16M8 4v16M12 5v15M15 4l5 15",
   bookmark:"M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z",
@@ -18,8 +20,16 @@ const paths = {
   layers:"M2 7l10-5 10 5-10 5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5",
   bars:"M4 20v-4m5 4v-8m5 8V8m5 12V4",
   status:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6",
-  grid:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
-  list:"M4 5h1m4 0h12M4 12h1m4 0h12M4 19h1m4 0h12",
+  game:"M12 2v5M4 15V9h16v6M2 15h5v5H2zM17 15h5v5h-5zM10 2h4v5h-4z",
+  economy:"M3 4v16h18M6 15l5-6 3 3 7-8M16 4h5v5",
+  math:"M18 7V4H5l7 8-7 8h13v-3",
+  circuit:"M2 12h4l2-5 3 10 3-10 3 10 2-5h3",
+  analysis:"M3 18h18M6 21V3M2 15C15 15 14 4 21 4M12 20l7-15",
+  matrix:"M6 3H3v18h3M18 3h3v18h-3M9 8h1m4 0h1M9 12h1m4 0h1M9 16h1m4 0h1",
+  gear:"M3 17h18M12 17l-3 5h6zM5 4v9m-3-3 3 3 3-3M19 7v6m-3-3 3 3 3-3",
+  heat:"M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0ZM12 9v9m6-12h3m-3 4h2",
+  control:"M8 5h8v8H8zM2 9h6m8 0h6M19 9v10H5V9m-2 5 2-3 2 3",
+  wave:"M2 12q5-17 10 0t10 0M2 12h20",
   clock:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2",
   energy:"M14 2L4 14h7l-1 8 10-12h-7z",
   stats:"M2 19h20M2 16c6 0 5-12 10-12s4 12 10 12M12 10v1m0 3v1",
@@ -70,9 +80,9 @@ function write(key,value) {
   try { localStorage.setItem('gym:'+key,JSON.stringify(value)); }
   catch { $('message').textContent='Storage unavailable. Progress will last for this tab only.'; }
 }
-let dark=read('dark',false), compact=read('compact',false);
+let dark=read('dark',false);
 const saved=new Set(read('saved',[])), solved=new Map(read('solved',[])), days=new Set(read('days',[]));
-let puzzles=[], weekly=[], page='library', visible=[], weekDate;
+let puzzles=[], weekly=[], page='library', visible=[];
 function applyTheme() {
   document.documentElement.classList.toggle('dark',dark);
   $('theme').replaceChildren(icon(dark?'sun':'moon'));
@@ -82,7 +92,9 @@ applyTheme();
 $('theme').onclick=()=>{dark=!dark;applyTheme();write('dark',dark)};
 document.querySelectorAll('[data-icon]').forEach(n=>n.prepend(icon(n.dataset.icon)));
 for(const [id,values] of [['topic',topics],['level',difficulties]]) {
-  values.forEach((v,i)=>$(id).add(new Option(v,i)));
+  const options=values.map((label,index)=>({label,index}));
+  if(id==='topic') options.sort((a,b)=>a.label.localeCompare(b.label));
+  options.forEach(({label,index})=>$(id).add(new Option(label,index)));
 }
 function dateKey(d) {return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')}
 function streak() {
@@ -100,18 +112,22 @@ function updateTotals() {
   $('start').replaceChildren(completed===7?'Review challenge':completed?'Continue challenge':'Start challenge',icon('arrow'));
   $('start').onclick=()=>openPuzzle(weekly.find(p=>!solved.has(p.id)) || weekly[0],'weekly');
 }
-function cover(p) {
+function circuit(p) {
   const img=el('img','');
-  img.src=illustrations[p.topic]+'.svg';
+  img.src=p.id+'.svg';
   img.alt='';
-  return el('div','cover',img);
+  return el('div','diagram',img);
 }
-function topic(p) {return el('span','topic',icon(illustrations[p.topic]),topics[p.topic])}
-function meta(p) {
+function topic(p) {return el('span','topic',icon(symbols[p.topic]),topics[p.topic])}
+function rating(p) {
   const bars=el('span','difficulty');
   bars.style.setProperty('--rating',colors[p.level]);
   for(let i=0;i<4;i++) bars.append(el('i',i<=p.level?'on':''));
-  const row=el('div','meta',bars,difficulties[p.level],el('b',''),icon('clock'),[5,10,15,25][p.level]+' min');
+  return el('span','rating',bars,difficulties[p.level]);
+}
+function duration(p) { return el('span','duration',icon('clock'),[5,10,15,25][p.level]+' min'); }
+function meta(p) {
+  const row=el('div','meta',rating(p),el('b',''),duration(p));
   if(solved.has(p.id)) row.append(el('span','solved',icon('status'),'Solved'));
   return row;
 }
@@ -139,20 +155,26 @@ function renderCards() {
     (page!=='saved'||saved.has(p.id)) &&
     ['topic','level'].every(k=>$(k).value==='' || p[k]===Number($(k).value)) &&
     (!status||solved.has(p.id)===(status==='Solved')) &&
-    [p.title,p.concept,topics[p.topic],p.question].join(' ').toLowerCase().includes(q));
+    [p.title,p.concept,topics[p.topic],p.question,p.unit==='proof'?'proof':'',p.topic===8?'circuit analysis circuits':''].join(' ').toLowerCase().includes(q));
   $('count').textContent=visible.length;
   $('random').disabled=!visible.length;
   $('cards').replaceChildren(...visible.map(p=>{
     const title=link('',p.title,'#'+page+'/'+p.id);
-    return el('article','card t'+p.topic,cover(p),el('div','info',topic(p),el('h3','',title),meta(p)),bookmark(p));
+    const label=el('h3','',title);
+    if(p.unit==='proof')label.append(el('span','proofBadge','Proof'));
+    if(solved.has(p.id)){
+      const done=el('span','solved',icon('status'));
+      done.title='Solved';
+      done.setAttribute('aria-label','Solved');
+      label.append(done);
+    }
+    return el('article','card t'+p.topic,el('span','subjectIcon',icon(symbols[p.topic])),
+      label,el('span','subjectName',topics[p.topic]),rating(p),duration(p),bookmark(p));
   }));
   $('empty').hidden=visible.length>0;
   const blank=page==='saved' && !saved.size;
   $('empty').replaceChildren(el('p','',blank?'Use the bookmark on a puzzle to save it here.':'No puzzles match these filters.'),
     blank?link('secondary','Browse library','#library'):action('secondary','Clear filters',clearFilters));
-  $('list').setAttribute('aria-pressed',compact);
-  $('grid').setAttribute('aria-pressed',!compact);
-  $('cards').classList.toggle('compact',compact);
 }
 function openPuzzle(p,from) {location.hash=from+'/'+p.id}
 function random(pool,from) {
@@ -161,15 +183,14 @@ function random(pool,from) {
 }
 $('random').onclick=()=>random(visible,page);
 filters.forEach(k=>$(k).oninput=renderCards);
-for(const k of ['list','grid']) $(k).onclick=()=>{compact=k==='list';write('compact',compact);renderCards()};
 document.addEventListener('keydown',e=>{
-  if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!$('catalog').hidden&&e.target.tagName!=='INPUT'){
+  if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!$('catalog').hidden&&!['INPUT','TEXTAREA'].includes(e.target.tagName)){
     e.preventDefault();$('query').focus();
   }
 });
 function progress() {
   const stat=(value,label)=>el('div','stat',el('strong','',String(value)),label);
-  const panel=el('div','panel',el('h2','','Solved by topic'));
+  const panel=el('div','panel',el('h2','','Solved by subject'));
   topics.forEach((label,i)=>{
     const set=puzzles.filter(p=>p.topic===i);
     panel.append(el('div','row t'+i,topic(set[0]),set.filter(p=>solved.has(p.id)).length+' / '+set.length));
@@ -187,41 +208,64 @@ function exercise(p,from) {
   const back=link('back',icon('back'),from==='saved'?'#saved':'#library');
   back.append(from==='saved'?'Saved puzzles':'Puzzle library');
   const head=el('div','row',topic(p),bookmark(p));
-  const panel=el('div','panel',el('h2','',weeklyMode?'Weekly challenge · '+(index+1)+' of 7':'Problem'),el('p','',p.question));
-  const form=el('form',''), input=el('input','');
-  input.type='text';input.placeholder='Your answer';input.maxLength=40;input.required=true;
-  input.setAttribute('aria-label','Answer in '+p.unit);
-  const check=el('button','primary','Check answer'),feedback=el('div','');
-  feedback.id='feedback';feedback.setAttribute('role','status');
-  const exact=['modules','packets','bits required','bytes','records'].includes(p.unit);
-  form.append(el('div','checkForm',el('label','',input,p.unit),check),
-    el('div','small',exact?'Enter a whole number.':'Enter a number within 1% of the answer.'),feedback);
+  const panel=el('div','panel',el('h2','',weeklyMode?'Weekly challenge · '+(index+1)+' of 7':p.unit==='proof'?'Proof exercise':'Problem'),el('p','',p.question));
   const info=meta(p);
-  const value=String(Number(p.answer.toPrecision(7)));
-  if(solved.has(p.id)) feedback.textContent='Previously solved. Try it again any time.';
-  form.onsubmit=e=>{
-    e.preventDefault();
-    const raw=input.value.trim().replace(',','.');
-    if(!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(raw) || !Number.isFinite(Number(raw))) {
-      feedback.textContent='Enter a number without units.';return;
-    }
-    if(Math.abs(Number(raw)-p.answer)>(exact?0:Math.abs(p.answer)*.01)){
-      feedback.textContent='Try again. Check your units or open the hint below.';return;
-    }
-    feedback.textContent='Correct! '+value+' '+p.unit+'.';
-    if(!solved.has(p.id)){
-      solved.set(p.id,dateKey(new Date()));days.add(dateKey(new Date()));
-      write('solved',[...solved]);write('days',[...days]);
-      updateTotals();info.replaceChildren(...meta(p).childNodes);
-      if(weeklyMode&&weekly.every(x=>solved.has(x.id))) feedback.append(' Weekly challenge complete!');
-    }
-  };
-  const steps=el('ol','',...p.steps.split('|').map(step=>el('li','',step)));
-  panel.append(form,disclosure('Hint',el('p','',p.hint)),disclosure('Worked solution',el('div','',steps,el('strong','',value+' '+p.unit))));
-  const tools=el('div','tools',el('h2','','Concept & formula'),resource(p.concept,p.url),disclosure('Show formula',el('div','formula',p.formula)));
+  function markSolved() {
+    if(solved.has(p.id))return;
+    solved.set(p.id,dateKey(new Date()));days.add(dateKey(new Date()));
+    write('solved',[...solved]);write('days',[...days]);
+    updateTotals();info.replaceChildren(...meta(p).childNodes);
+  }
+  if(['p32','p33','p34','p35'].includes(p.id))panel.append(circuit(p));
+  if(p.unit==='proof'){
+    const draft=el('textarea','');
+    draft.placeholder='Write your proof here…';
+    draft.setAttribute('aria-label','Your proof');
+    draft.maxLength=6000;
+    draft.value=read('draft:'+p.id,'');
+    draft.oninput=()=>write('draft:'+p.id,draft.value);
+    const compare=el('div','',el('ol','',...p.steps.split('|').map(s=>el('li','',s))));
+    const confirm=action('primary','Mark as solved',()=>{
+      if(!draft.value.trim()){draft.focus();return;}
+      markSolved();confirm.textContent='Solved';confirm.disabled=true;
+    });
+    confirm.disabled=solved.has(p.id);
+    if(confirm.disabled)confirm.textContent='Solved';
+    compare.append(el('p','small','Check your assumptions and each implication before marking your proof as solved.'),confirm);
+    panel.append(draft,el('p','small','Self-graded. Your draft stays in this browser.'),disclosure('Hint',el('p','',p.hint)),disclosure('Compare with a proof',compare));
+  }else{
+    const form=el('form',''), input=el('input','');
+    input.type='text';input.placeholder='Your answer';input.maxLength=40;input.required=true;
+    input.setAttribute('aria-label','Answer in '+p.unit);
+    const check=el('button','primary','Check answer'),feedback=el('div','');
+    feedback.id='feedback';feedback.setAttribute('role','status');
+    const exact=['weeks','pairs','dimensions','boards','routes','modules','packets','bits required','bytes','records'].includes(p.unit);
+    form.append(el('div','checkForm',el('label','',input,p.unit),check),
+      el('div','small',exact?'Enter a whole number.':'Enter a number within 1% of the answer.'),feedback);
+    const value=exact ? String(p.answer) : String(Number(p.answer.toPrecision(7)));
+    if(solved.has(p.id)) feedback.textContent='Previously solved. Try it again any time.';
+    form.onsubmit=e=>{
+      e.preventDefault();
+      const raw=input.value.trim().replace(',','.');
+      if(!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(raw) || !Number.isFinite(Number(raw))) {
+        feedback.textContent='Enter a number without units.';return;
+      }
+      if(Math.abs(Number(raw)-p.answer)>(exact?0:Math.abs(p.answer)*.01)){
+        feedback.textContent='Try again. Check your units or open the hint below.';return;
+      }
+      feedback.textContent='Correct! '+value+' '+p.unit+'.';
+      if(!solved.has(p.id)){
+        markSolved();
+        if(weeklyMode&&weekly.every(x=>solved.has(x.id))) feedback.append(' Weekly challenge complete!');
+      }
+    };
+    const steps=el('ol','',...p.steps.split('|').map(step=>el('li','',step)));
+    panel.append(form,disclosure('Hint',el('p','',p.hint)),disclosure('Worked solution',el('div','',steps,el('strong','',value+' '+p.unit))));
+  }
+  const tools=el('div','tools',el('h2','',p.unit==='proof'?'Concept & notation':'Concept & formula'),resource(p.concept,p.url),disclosure(p.unit==='proof'?'Show notation':'Show formula',el('div','formula',p.formula)));
   if(p.source)tools.append(resource('Source data · '+p.source[0],p.source[1]));
-  const side=el('aside','panel',cover(p),tools);
-  const pool=visible.some(x=>x===p)?visible:puzzles;
+  const side=el('aside','panel',tools);
+  const pool=from==='saved'?puzzles.filter(x=>saved.has(x.id)):visible.includes(p)?visible:puzzles;
   const next=weeklyMode? action('primary',index===6?'Finish set':'Next puzzle',()=>{
     if(index<6) openPuzzle(weekly[index+1],'weekly');
     else if(weekly.some(x=>!solved.has(x.id)))openPuzzle(weekly.find(x=>!solved.has(x.id)),'weekly');
@@ -259,7 +303,7 @@ function render() {
 }
 async function init(){
   const [seed,sets]=await Promise.all(['seed','weeks'].map(async name=>{
-    const response=await fetch(name+'.json');
+    const response=await fetch(name+'.json',{cache:'no-cache'});
     if(!response.ok)throw Error(name);
     return response.json();
   }));
@@ -269,8 +313,15 @@ async function init(){
   const dates=Object.keys(sets).sort().reverse();
   const archive=dates.map(date=>sets[date].map((row,i)=>parse(date+'-'+i,row)));
   weekly=archive[0];
-  puzzles=[...seed.map((row,i)=>parse('p'+i,row)),...archive.flat()];
-  weekDate=new Date(dates[0]+'T00:00:00Z');
+  const base=seed.map((row,i)=>parse('p'+i,row));
+  // Interleave subjects while retaining stable IDs from the original library.
+  puzzles=[...base.slice(0,5)];
+  for(let level=0;level<4;level++){
+    puzzles.push(...base.slice(20).filter(p=>p.level===level));
+    if(level<3)puzzles.push(...base.slice((level+1)*5,(level+2)*5));
+  }
+  puzzles.push(...archive.flat());
+  const weekDate=new Date(dates[0]+'T00:00:00Z');
   const fmt=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
   $('dates').textContent=fmt(weekDate)+' – '+fmt(new Date(+weekDate+6*86400000));
   $('message').textContent='';

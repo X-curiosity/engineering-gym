@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 152" fill="none" stroke="#c53f87" stroke-linejoin="round">
-<defs><path id="wave" d="M0 0Q8 -32 16 0T32 0T48 0T64 0T80 0T96 0T112 0T128 0T144 0T160 0T176 0T192 0T208 0T224 0T240 0"/></defs>
-<path d="M47 60H314M47 109H314M60 19V132M90 19V132M120 19V132M150 19V132M180 19V132M210 19V132M240 19V132M270 19V132M300 19V132" stroke-dasharray="3 4" opacity=".5"/>
-<path d="M60 60V32H90V60H120V32H180V60H240V32H270V60H300" stroke-width="2.1"/><use href="#wave" x="60" y="109" stroke-width="2"/>
-<path d="M60 109Q80 72 120 109T180 109T240 109T300 109" stroke-width="1.5" stroke-dasharray="4 3"/>
-<text font-size="12" font-family="monospace" stroke="none" fill="#b73379" x="71" y="24" letter-spacing="22.8">10110010</text></svg>
