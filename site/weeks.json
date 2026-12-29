@@ -1,0 +1,123 @@
+{
+  "2026-12-28": [
+    [
+      "Solar Baseline · 28 Dec 2026",
+      1,
+      0,
+      "On 2026-12-29, the latest seven available daily NOAA radio flux values were 87, 88, 92, 96, 92, 103, 105 sfu. What is their arithmetic mean?",
+      94.714285714,
+      "sfu",
+      "Each day has the same weight.",
+      "μ = Σx / n",
+      "The seven values sum to 663.|Divide by 7.",
+      "Arithmetic mean",
+      "Arithmetic_mean",
+      [
+        "NOAA",
+        "https://services.swpc.noaa.gov/text/daily-solar-indices.txt"
+      ]
+    ],
+    [
+      "Seismic Buffer · 28 Dec 2026",
+      2,
+      1,
+      "The USGS weekly M4.5+ feed on 2026-12-29 contained 91 earthquakes. A recorder keeps 15 seconds per event at 100 samples/s on each of three axes. Each sample uses 16 bits per axis. How many bytes are needed without headers?",
+      819000,
+      "bytes",
+      "Convert each 16-bit value into two bytes.",
+      "bytes = events × seconds × rate × axes × bytes per value",
+      "Each event has 4500 values.|Multiply by 2 bytes and then by 91 events.",
+      "Sampling",
+      "Sampling_(signal_processing)",
+      [
+        "USGS",
+        "https://earthquake.usgs.gov/earthquakes/feed/v1.0/csv.php"
+      ]
+    ],
+    [
+      "Station Energy · 28 Dec 2026",
+      0,
+      0,
+      "The USGS weekly M4.5+ feed on 2026-12-29 contained 91 earthquakes. A network spends 4 minutes processing each event at 12 W. How much energy does processing use in total?",
+      72.8,
+      "Wh",
+      "Convert minutes to hours.",
+      "E = P × t",
+      "Total processing takes 364 minutes.|Divide by 60 and multiply by 12 W.",
+      "Watt-hour",
+      "Kilowatt-hour",
+      [
+        "USGS",
+        "https://earthquake.usgs.gov/earthquakes/feed/v1.0/csv.php"
+      ]
+    ],
+    [
+      "Event Addresses · 28 Dec 2026",
+      4,
+      0,
+      "The USGS weekly M4.5+ feed on 2026-12-29 contained 91 earthquakes. You need one ID per event. How many bits must each fixed-width binary ID have at minimum?",
+      7,
+      "bits required",
+      "Count how many distinct codes are needed.",
+      "b = ⌈log₂ N⌉",
+      "There are 91 codes to represent.|Take the base-2 logarithm and round up.",
+      "Binary logarithm",
+      "Binary_logarithm",
+      [
+        "USGS",
+        "https://earthquake.usgs.gov/earthquakes/feed/v1.0/csv.php"
+      ]
+    ],
+    [
+      "Calibration Clock · 28 Dec 2026",
+      3,
+      2,
+      "The USGS weekly M4.5+ feed on 2026-12-29 contained 91 earthquakes. A lab replays each event in 5 minutes, sequentially with no gaps. Its calibration source has a half-life of 6 hours. What percentage of the initial activity remains at the end?",
+      41.641995535,
+      "%",
+      "Express the replay time in half-lives.",
+      "A% = 100 × 2^(−t/T½)",
+      "The replay takes 455 minutes. One half-life is 360 minutes.|Divide the duration by that half-life and use its negative as the exponent of 2. Multiply by 100.",
+      "Half-life",
+      "Half-life",
+      [
+        "USGS",
+        "https://earthquake.usgs.gov/earthquakes/feed/v1.0/csv.php"
+      ]
+    ],
+    [
+      "Seismic Energy Ratio · 28 Dec 2026",
+      0,
+      1,
+      "The largest earthquake magnitude in the USGS weekly feed on 2026-12-29 was 5.8. Model radiated energy as proportional to 10^(1.5 M). How many times as much energy does this event radiate as a magnitude 4.5 event?",
+      89.125093813,
+      "×",
+      "The proportionality constant cancels.",
+      "E₁ / E₂ = 10^(1.5 × (M₁ − M₂))",
+      "The magnitude difference is 1.30.|Multiply this difference by 1.5 and raise 10 to that power.",
+      "Magnitude and energy",
+      "https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity",
+      [
+        "USGS",
+        "https://earthquake.usgs.gov/earthquakes/feed/v1.0/csv.php"
+      ]
+    ],
+    [
+      "Solar Telemetry · 28 Dec 2026",
+      4,
+      3,
+      "On 2026-12-29, the latest seven available daily NOAA radio flux values were 87, 88, 92, 96, 92, 103, 105 sfu. Choose a day uniformly. A transmitter sends a one if flux strictly exceeds the mean, otherwise zero. The bit independently flips with probability 0.01. Find the mutual information between input and output.",
+      0.905021901,
+      "bits",
+      "Calculate the probability of receiving a one, including flips in both directions.",
+      "I = H₂(p(1−e)+(1−p)e) − H₂(e),  H₂(x) = −x log₂ x − (1−x) log₂(1−x)",
+      "The mean is 94.71429 sfu. The fraction above it is 0.428571.|After flips, the probability of a one is 0.430000.|Subtract the binary entropy of 0.01 from the output entropy.",
+      "Mutual information",
+      "Mutual_information",
+      [
+        "NOAA",
+        "https://services.swpc.noaa.gov/text/daily-solar-indices.txt"
+      ]
+    ]
+  ]
+}

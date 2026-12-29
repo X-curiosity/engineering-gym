@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="632" height="256" viewBox="0 0 632 256" fill="none" stroke="white" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+ <pattern id="cells" width="12" height="10" patternUnits="userSpaceOnUse"><rect x=".6" y=".5" width="10.8" height="9" rx=".7" fill="#1d57d8" stroke-opacity=".7" stroke-width=".65"/><path d="M6 1V9" opacity=".42" stroke-width=".55"/></pattern>
+ <pattern id="mesh" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0L4 4M-2 2L2 6M2 -2L6 2" stroke-width=".6" opacity=".74"/></pattern>
+ <pattern id="ribs" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M2 0V4" stroke-width="1.1"/></pattern>
+ <g id="plus"><path d="M0 -4V4M-4 0H4"/></g>
+ <g id="panel">
+  <path d="M0 -5H36V4H0Z" fill="#3468db"/><path d="M4 -5V4M7 -5V4M10 -5V4M20 -5V4M22 -5V4M25 -5V4M0 0H30"/>
+  <path d="M28 0L40 -30M28 0L40 30M30 0L38 -7M30 0L38 7"/>
+  <g transform="translate(38 -40)">
+   <path d="M0 0H150V80H0Z" fill="#396ff1" stroke-width="1.5"/>
+   <path d="M0 80L2 83H152L150 80M152 83V3L150 0M50 80V83M100 80V83" fill="#e1edff"/>
+   <g fill="url(#cells)"><rect x="1" width="48" height="80"/><rect x="51" width="48" height="80"/><rect x="101" width="48" height="80"/></g>
+   <path d="M0 40H150M50 0V80M100 0V80" stroke-width="1.6"/>
+  </g>
+ </g>
+ <g id="star" fill="#fff"><path d="M0 -5Q0 0 4 0Q0 0 0 5Q0 0 -4 0Q0 0 0 -5Z"/></g>
+</defs>
+<g opacity=".47" stroke-width=".7">
+ <circle cx="341" cy="123" r="161" stroke-dasharray="4 5"/><circle cx="341" cy="123" r="136"/>
+ <circle cx="341" cy="123" r="130" stroke-dasharray="1 7"/>
+ <ellipse cx="336" cy="130" rx="313" ry="81" transform="rotate(-16 336 130)"/>
+ <ellipse cx="336" cy="130" rx="281" ry="112" transform="rotate(24 336 130)" stroke-dasharray="5 6"/>
+ <path d="M20 123H628M341 -1V256M69 235L617 10M199 24L539 228" stroke-dasharray="9 5 2 5"/>
+ <path d="M18 180Q258 26 597 35" stroke-width="1" opacity=".7"/>
+</g>
+<g opacity=".9"><use href="#plus" x="104" y="52"/><use href="#plus" x="596" y="166"/><use href="#plus" x="450" y="209"/><use href="#plus" x="200" y="123"/><use href="#plus" x="383" y="24"/><use href="#star" x="515" y="165"/><use href="#star" x="159" y="94"/><use href="#star" x="284" y="225"/><circle cx="101" cy="123" r="3"/><circle cx="503" cy="123" r="2.7" fill="white"/><circle cx="418" cy="58" r="2"/><circle cx="185" cy="76" r="2.7" fill="white"/><circle cx="467" cy="174" r="3" fill="white"/></g>
+<g transform="translate(336 128) rotate(-19)" stroke="#f6fbff">
+ <g transform="skewX(17)"><use href="#panel" x="39"/><g transform="scale(-1 -1)"><use href="#panel" x="39"/></g></g>
+ <g fill="#275de0" stroke-width="1.2">
+  <path d="M-40 -44L22 -44 56 -17V45L-11 46 -40 19Z"/>
+  <path d="M-40 -44L-11 -17V46L-40 19Z" fill="url(#mesh)"/>
+  <path d="M-40 -44L-11 -17H56L22 -44Z" fill="#4e82f8"/>
+  <path d="M-32 -42L-7 -21H46L20 -42ZM-19 -42L6 -21M-3 -42L22 -21M14 -42L39 -21M-25 -36H26M-18 -30H34" stroke-width=".7"/>
+  <rect x="-8" y="-14" width="61" height="57" rx="2"/><rect x="-5" y="-11" width="55" height="51" fill="url(#ribs)" opacity=".7"/>
+  <path d="M5 -14V43M40 -14V43M-8 34H53M-8 -4H53" stroke-width="2"/>
+  <path d="M-41 -41L-14 -15V41L-41 17ZM-40 -30L-14 -5M-40 5L-14 30"/>
+  <g transform="translate(22 13) rotate(32)">
+   <path d="M0 -21H19A14 21 0 0 1 19 21H0A14 21 0 0 1 0 -21Z"/>
+   <ellipse rx="14" ry="21"/><ellipse cx="6" rx="14" ry="21"/><ellipse cx="17" rx="14" ry="21" fill="#194fc8"/><ellipse cx="17" rx="11" ry="17"/><ellipse cx="17" rx="8" ry="12" fill="url(#mesh)"/>
+  </g>
+  <path d="M-6 44L-6 54H11V45M14 45V53H31V45M-15 28L-26 30V44L-16 49L-7 47V35Z"/>
+  <path d="M-25 42L-63 79M-22 44L-60 81M-65 77L-58 83M30 43L34 78M34 43L37 76M31 78H40"/>
+  <path d="M-33 -36L-49 -51L-42 -60L-15 -39L-21 -30Z" fill="url(#ribs)"/>
+  <g transform="translate(-52 -61) rotate(-43)">
+   <path d="M-39 0Q-27 24 0 25Q27 24 39 0Z" fill="#306bf1"/>
+   <path d="M-35 0Q-24 23 0 25Q-15 21 -16 0M35 0Q24 23 0 25Q15 21 16 0M0 0V25"/>
+   <ellipse rx="39" ry="12" fill="#467df3"/><ellipse rx="36" ry="10" fill="url(#mesh)"/>
+   <path d="M-33 1L0 -25L33 1M0 9V-25L-3 -1H3ZM-22 6L0 -25L23 6"/>
+   <rect x="-3" y="-29" width="6" height="9" fill="#eaf4ff"/>
+  </g>
+  <g stroke-width=".85"><path d="M25 -42V-83M29 -39V-79M19 -70H36M19 -66H36M19 -62H36M19 -58H36M19 -54H36M19 -50H36"/><path d="M52 -11L74 -28V-54M49 -12L71 -29V-54M68 -54H77M68 -50H77M68 -46H77"/></g>
+ </g>
+</g>
+<g opacity=".62" font-family="monospace" font-size="8" stroke="none" fill="white"><text x="80" y="114">θ = 19°</text><text x="533" y="197">A ─ 07</text></g>
+<path d="M109 129A119 119 0 0 0 118 167M106 135L109 128 113 135M112 162L118 168 119 160M474 182H518L528 192H568" opacity=".62"/>
+</svg>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Practice engineering with a weekly set of seven puzzles, hints, formulas and step-by-step answers.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Engineering Gym</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href="#library"><img src="mark.svg" width="36" height="36" alt="">Engineering Gym</a>
+    <nav aria-label="Main">
+      <a href="#library" data-icon="library">Library</a>
+      <a href="#saved" data-icon="bookmark">Saved</a>
+      <a href="#progress" data-icon="progress">Progress</a>
+    </nav>
+    <div class="account"><a href="#progress" id="streak" data-icon="fire"><span>0 day streak</span></a>
+      <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+    </div>
+  </div></header>
+  <main class="wrap">
+    <section id="hero" hidden>
+      <div class="art"></div>
+      <div class="heroCopy">
+        <div class="overline" data-icon="calendar"><span id="dates"></span></div>
+        <h1>Weekly challenge</h1>
+        <p>7 new engineering puzzles every Monday.</p>
+        <div class="heroActions">
+          <button id="start" class="primary white"></button>
+          <div class="meter"><div id="segments"></div><span id="total"></span></div>
+        </div>
+      </div>
+    </section>
+    <section id="progress" hidden></section>
+    <section id="catalog" hidden>
+      <div class="sectionTitle">
+        <h2><span id="heading">Puzzle library</span><span id="count"></span></h2>
+        <button class="primary" id="random" data-icon="shuffle">Random puzzle</button>
+      </div>
+      <div class="filters">
+        <label class="search" data-icon="search">
+          <input type="search" id="query" aria-label="Search puzzles" maxlength="80" placeholder="Search puzzles…"><kbd>/</kbd>
+        </label>
+        <label class="select" data-icon="layers"><select id="topic" aria-label="Topic"><option value="">All topics</option></select></label>
+        <label class="select" data-icon="bars"><select id="level" aria-label="Difficulty"><option value="">All difficulties</option></select></label>
+        <label class="select" data-icon="status"><select id="status" aria-label="Status"><option value="">All statuses</option><option>Unsolved</option><option>Solved</option></select></label>
+        <div class="views">
+          <button aria-label="Grid view" title="Grid view" data-icon="grid" id="grid"></button>
+          <button aria-label="List view" title="List view" data-icon="list" id="list"></button>
+        </div>
+      </div>
+      <div id="cards"></div>
+      <div id="empty" hidden></div>
+    </section>
+    <section id="exercise" hidden></section>
+    <p id="message" role="status">Loading puzzles…</p>
+    <noscript>Enable JavaScript to solve puzzles.</noscript>
+  </main>
+</body>
+</html>
