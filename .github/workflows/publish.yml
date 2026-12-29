@@ -27,7 +27,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install the PDF reader
-        run: python3 -m pip install --only-binary=:all: --no-deps --require-hashes -r scripts/requirements.txt
+        run: |
+          python3 -m pip install --only-binary=:all: --no-deps --require-hashes -r scripts/requirements.txt
       - name: Import exercises and observations
         if: github.event_name != 'push'
         run: python3 scripts/weekly.py
