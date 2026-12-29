@@ -7,13 +7,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Engineering Gym</title>
-  <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="app.js?v=2" defer></script>
+  <link rel="icon" href="mark.svg?v=3">
+  <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="app.js?v=3" defer></script>
 </head>
 <body>
   <header><div class="wrap bar">
-    <a class="brand" href="#library"><img src="mark.svg" width="36" height="36" alt="">Engineering Gym</a>
+    <a class="brand" href="#library"><img src="mark.svg?v=3" width="36" height="36" alt=""><span>Engineering <em>Gym</em></span></a>
     <nav aria-label="Main">
       <a href="#library" data-icon="library">Library</a>
       <a href="#saved" data-icon="bookmark">Saved</a>
@@ -27,10 +28,10 @@
     <section id="hero" hidden>
       <div class="art"></div>
       <div class="heroCopy">
-        <div class="overline" data-icon="calendar"><span id="dates"></span></div>
+        <div class="overline" data-icon="calendar"><span id="dates"></span><span class="divider">·</span>7 puzzles</div>
         <h1>Weekly challenge</h1>
         <div class="heroActions">
-          <button id="start" class="primary white"></button>
+          <button id="start" class="primary"></button>
           <div class="meter"><div id="segments"></div><span id="total"></span></div>
         </div>
       </div>
@@ -47,6 +48,7 @@
         </label>
         <label class="select" data-icon="layers"><select id="topic" aria-label="Subject"><option value="">All subjects</option></select></label>
         <label class="select" data-icon="bars"><select id="level" aria-label="Difficulty"><option value="">All difficulties</option></select></label>
+        <label class="select" data-icon="source"><select id="source" aria-label="Source"><option value="">All sources</option><option>MIT OCW</option><option>ModEL</option><option>OpenStax</option><option>Live data</option><option>Originals</option></select></label>
         <label class="select" data-icon="status"><select id="status" aria-label="Status"><option value="">All statuses</option><option>Unsolved</option><option>Solved</option></select></label>
       </div>
       <div id="cards"></div>

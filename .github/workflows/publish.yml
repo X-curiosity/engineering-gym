@@ -21,7 +21,14 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Collect this week's observations
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the PDF reader
+        run: python3 -m pip install --only-binary=:all: --no-deps --require-hashes -r scripts/requirements.txt
+      - name: Import exercises and observations
         if: github.event_name != 'push'
         run: python3 scripts/weekly.py
       - name: Check all puzzles
@@ -29,6 +36,8 @@ jobs:
           node --check site/app.js
           python3 -m unittest discover -s scripts
       - name: Save the weekly set
+        env:
+          PUSH_TOKEN: ${{ github.token }}
         if: github.event_name != 'push'
         run: |
           git config user.name 'github-actions[bot]'
@@ -36,7 +45,7 @@ jobs:
           git add site/weeks.json
           if ! git diff --cached --quiet; then
             git commit -m 'Add seven weekly engineering puzzles'
-            git push
+            git -c credential.helper='!f() { echo username=x-access-token; echo "password=$PUSH_TOKEN"; }; f' push origin HEAD:main
           fi
       - uses: actions/upload-pages-artifact@v3
         with:

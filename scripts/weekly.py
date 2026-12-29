@@ -1,16 +1,17 @@
-"""Build one seven-question set from the latest published observations."""
+"""Build a weekly set from course exercises and live observations."""
 import csv
 import io
 import json
 import math
 import os
-
 import time
 from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.request import build_opener, HTTPRedirectHandler, Request
 from urllib.error import URLError
+
+import harvest
 
 ROOT = Path(__file__).resolve().parents[1] / 'site'
 ARCHIVE = ROOT / 'weeks.json'
@@ -209,7 +210,7 @@ def base_set(today, flux, mags):
     return rows
 
 
-def build(today, flux, mags):
+def build(today, flux, mags, index=None):
     """Rotate two additional subjects through each set, keeping seven puzzles."""
     rows = base_set(today, flux, mags)
     week = today - timedelta(days=today.weekday())
@@ -217,7 +218,8 @@ def build(today, flux, mags):
     stamp = str(today)
     source = f'The USGS weekly feed on {stamp} had {n} earthquakes of magnitude 4.5 or higher. '
     radio = f'The peak of the last seven available NOAA radio flux readings on {stamp} was {peak} sfu. '
-    index = (week.toordinal() // 7) % 6
+    if index is None:
+        index = (week.toordinal() // 7) % 6
     label = week.strftime('%d %b %Y')
 
     def replace(slot, title, topic, level, question, answer, unit, hint, formula, steps, concept, article, feed):
@@ -269,14 +271,58 @@ def build(today, flux, mags):
     return rows
 
 
+# Every rolling three-week window includes each subject, even if a publisher
+# goes offline. Two further slots keep the original live-data challenges.
+GROUPS = ((1,8,12,5,10), (0,2,7,9,14), (3,4,6,11,13))
+START = date(2026,12,28)
+
+
+def mixed_set(today, flux, mags, archive):
+    turn, cycle = divmod((today - START).days // 7, 3)
+    used = {r[11]['key'] for batch in archive.values() for r in batch if isinstance(r[11],dict)}
+    previous = {r[3] for batch in archive.values() for r in batch if isinstance(r[11],dict)}
+    fallback = {r[1]: r for i in range(6) for r in build(today,flux,mags,i)}
+    rows = []
+    for topic in GROUPS[cycle]:
+        try:
+            row = harvest.choose(topic,used)
+            if row and row[11]['key'] not in used and row[3] not in previous and row[1]==topic:
+                validate_row(row)
+                rows.append(row)
+                used.add(row[11]['key'])
+                previous.add(row[3])
+                continue
+            print(f'No unused exercise for subject {topic}. Using live data.')
+        except (OSError, ValueError, IndexError, harvest.ET.ParseError) as exc:
+            print(f'::warning::Skipped changed or unavailable exercise for subject {topic} ({type(exc).__name__}).')
+        rows.append(fallback[topic])
+    # Each other group supplies one additional subject, rotating each round.
+    for offset in range(2):
+        topics = GROUPS[(cycle + 1 + offset) % len(GROUPS)]
+        rows.append(fallback[topics[(turn + offset) % len(topics)]])
+    print('Imported',sum(isinstance(r[11],dict) for r in rows),'exercises in this set.')
+    return rows
+
+
+def validate_row(r):
+    if len(r)!=12 or r[1] not in range(15) or r[2] not in range(4):
+        raise ValueError('Invalid puzzle')
+    if not all(isinstance(r[i],str) and 0<len(r[i])<=800 for i in (0,3,5,6,7,8,9,10)):
+        raise ValueError('Invalid text')
+    if r[11] not in SOURCES and not harvest.valid_source(r[11]):
+        raise ValueError('Invalid exercise source')
+    if r[5] in ('proof','worksheet'):
+        if r[4] is not None or not isinstance(r[11],dict) or (r[5]=='worksheet' and not r[11].get('solution')):
+            raise ValueError('Missing self-assessment information')
+    elif not isinstance(r[4], (int,float)) or not math.isfinite(r[4]):
+        raise ValueError('Missing numeric answer')
+
+
 def validate(rows):
-    if len(rows) != 7 or not set(range(5)).issubset({r[1] for r in rows}) or len({r[0] for r in rows}) != 7:
-        raise ValueError('Incomplete set')
-    for r in rows:
-        if len(r) != 12 or r[1] not in range(15) or r[2] not in range(4) or not math.isfinite(r[4]) or r[4] < 0 or r[-1] not in SOURCES:
-            raise ValueError('Invalid puzzle')
-        if not all(isinstance(r[i],str) and 0<len(r[i])<=800 for i in (0,3,5,6,7,8,9,10)):
-            raise ValueError('Invalid text')
+    if len(rows) != 7 or len({r[0] for r in rows}) != 7 or len({r[3] for r in rows}) != 7:
+        raise ValueError('Incomplete or duplicate set')
+    for row in rows:
+        validate_row(row)
 
 
 def run(today):
@@ -286,7 +332,7 @@ def run(today):
         validate(archive[key])
         print('Set already published for', key)
         return
-    rows = build(today, *observations(today))
+    rows = mixed_set(today, *observations(today), archive)
     validate(rows)
     archive[key] = rows
     temp = ARCHIVE.with_suffix('.tmp')

@@ -25,7 +25,10 @@ class Puzzles(unittest.TestCase):
             40, 24, math.sqrt(39.24), math.sqrt(75), 125.4, 60, 8.314*600*math.log(3),
             290*(1+(6**(2/7)-1)/.8), 100*(1-math.exp(-1)), .9,
             math.log(10)/math.hypot(math.log(10),math.pi), 30, 7, 2.7, 1/3, 1.64/.36**3]
-        self.assertEqual(len(seed),len(expected))
+        for retired in seed[len(expected):]:
+            weekly.validate_row(retired[:12])
+            self.assertRegex(retired[12],r'^2026-12-28-[0-4]$')
+        self.assertEqual(len(seed),len(expected)+5)
         for row,value in zip(seed, expected):
             for step in row[8].split('|'):
                 self.assertTrue(step.endswith('.'), row[0])
@@ -55,7 +58,8 @@ class Puzzles(unittest.TestCase):
 
         self.assertEqual(subjects, set(range(15)))
 
-    def test_repeat_and_failure(self):
+    @patch('weekly.harvest.choose',return_value=None)
+    def test_repeat_and_failure(self, fetch):
         with tempfile.TemporaryDirectory() as folder, patch.object(weekly,'ARCHIVE',Path(folder)/'weeks.json'), patch.object(weekly,'observations') as source:
             source.return_value = ([81,85,90,100,120,130,105],[5.4]*57)
             weekly.run(date(2026,12,28))

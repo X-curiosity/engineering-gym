@@ -1,89 +1,104 @@
 {
   "2026-12-28": [
     [
-      "Solar Baseline · 28 Dec 2026",
+      "The Missing Forecast",
       1,
-      0,
-      "On 2026-12-29, the latest seven available daily NOAA radio flux values were 87, 88, 92, 96, 92, 103, 105 sfu. What is their arithmetic mean?",
-      94.714285714,
-      "sfu",
-      "Each day has the same weight.",
-      "μ = Σx / n",
-      "The seven values sum to 663.|Divide by 7.",
-      "Arithmetic mean",
-      "Arithmetic_mean",
-      [
-        "NOAA",
-        "https://services.swpc.noaa.gov/text/daily-solar-indices.txt"
-      ]
-    ],
-    [
-      "Seismic Buffer · 28 Dec 2026",
       2,
-      1,
-      "The USGS weekly M4.5+ feed on 2026-12-29 contained 91 earthquakes. A recorder keeps 15 seconds per event at 100 samples/s on each of three axes. Each sample uses 16 bits per axis. How many bytes are needed without headers?",
-      819000,
-      "bytes",
-      "Convert each 16-bit value into two bytes.",
-      "bytes = events × seconds × rate × axes × bytes per value",
-      "Each event has 4500 values.|Multiply by 2 bytes and then by 91 events.",
-      "Sampling",
-      "Sampling_(signal_processing)",
-      [
-        "USGS",
-        "https://earthquake.usgs.gov/earthquakes/feed/v1.0/csv.php"
-      ]
-    ],
-    [
-      "Station Energy · 28 Dec 2026",
-      0,
-      0,
-      "The USGS weekly M4.5+ feed on 2026-12-29 contained 91 earthquakes. A network spends 4 minutes processing each event at 12 W. How much energy does processing use in total?",
-      72.8,
-      "Wh",
-      "Convert minutes to hours.",
-      "E = P × t",
-      "Total processing takes 364 minutes.|Divide by 60 and multiply by 12 W.",
-      "Watt-hour",
-      "Kilowatt-hour",
-      [
-        "USGS",
-        "https://earthquake.usgs.gov/earthquakes/feed/v1.0/csv.php"
-      ]
-    ],
-    [
-      "Event Addresses · 28 Dec 2026",
-      4,
-      0,
-      "The USGS weekly M4.5+ feed on 2026-12-29 contained 91 earthquakes. You need one ID per event. How many bits must each fixed-width binary ID have at minimum?",
-      7,
-      "bits required",
-      "Count how many distinct codes are needed.",
-      "b = ⌈log₂ N⌉",
-      "There are 91 codes to represent.|Take the base-2 logarithm and round up.",
-      "Binary logarithm",
-      "Binary_logarithm",
-      [
-        "USGS",
-        "https://earthquake.usgs.gov/earthquakes/feed/v1.0/csv.php"
-      ]
-    ],
-    [
-      "Calibration Clock · 28 Dec 2026",
-      3,
-      2,
-      "The USGS weekly M4.5+ feed on 2026-12-29 contained 91 earthquakes. A lab replays each event in 5 minutes, sequentially with no gaps. Its calibration source has a half-life of 6 hours. What percentage of the initial activity remains at the end?",
-      41.641995535,
+      "In winter, rain is forecast on 70% of days. Rain follows 80% of wet forecasts but only 10% of dry forecasts. It rained today. What is the probability that rain was forecast?",
+      94.91525423728814,
       "%",
-      "Express the replay time in half-lives.",
-      "A% = 100 × 2^(−t/T½)",
-      "The replay takes 455 minutes. One half-life is 360 minutes.|Divide the duration by that half-life and use its negative as the exponent of 2. Multiply by 100.",
-      "Half-life",
-      "Half-life",
-      [
-        "USGS",
-        "https://earthquake.usgs.gov/earthquakes/feed/v1.0/csv.php"
-      ]
+      "Separate rainy days by which forecast preceded them.",
+      "P(F ∣ R) = P(R ∣ F) P(F) / P(R)",
+      "Wet forecasts followed by rain account for 0.70 × 0.80 = 0.56 of all days.|Dry forecasts followed by rain add 0.30 × 0.10 = 0.03. Divide 0.56 by 0.59 and express as a percentage.",
+      "Conditional probability",
+      "Bayes%27_theorem",
+      {
+        "key": "mit/mit6_041f10_assn02/Set 2 · 1(a)",
+        "name": "MIT OCW",
+        "link": "https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/8db952c5e194f18b295eb199b66a1d54_MIT6_041F10_assn02.pdf#page=1",
+        "where": "6.041 · Set 2 · 1(a)",
+        "credit": "John Tsitsiklis"
+      }
+    ],
+    [
+      "Current from Voltage and Resistance",
+      8,
+      0,
+      "A single resistor operates at 208 V and 40.7 Ω. Calculate the current.",
+      5.11056511056511,
+      "A",
+      "Use Ohm’s law and the definition of electrical power.",
+      "I = V/R",
+      "Use the relation I = V/R.|Substitute 208 V and 40.7 Ω, with both quantities already in SI units.",
+      "Resistive circuits",
+      "Ohm%27s_law",
+      {
+        "key": "model/ohm/Voltage, Current, and Resistance calculations/item 2",
+        "name": "ModEL",
+        "link": "https://www.ibiblio.org/kuphaldt/socratic/model/mod_ohm.pdf",
+        "where": "Voltage, Current, and Resistance calculations · item 2",
+        "credit": "Tony R. Kuphaldt, Modular Electronics Learning Project"
+      }
+    ],
+    [
+      "Where the Heat Goes",
+      12,
+      0,
+      "A heat engine delivers 100.0 J of work and rejects 50.0 J to the surroundings. What is its thermal efficiency as a percentage?",
+      66.66666666666667,
+      "%",
+      "Account for both destinations of the input heat.",
+      "η = W / (W + Qout)",
+      "Add output work to rejected heat to get 150 J of input.|Divide 100 by 150 and convert to percent.",
+      "Thermal efficiency",
+      "Thermal_efficiency",
+      {
+        "key": "openstax/1167585748069",
+        "name": "OpenStax",
+        "link": "https://openstax.org/books/university-physics-volume-2/pages/4-problems#fs-id1167585748069",
+        "where": "University Physics 2 · Heat Engines",
+        "credit": "S. J. Ling, J. Sanny, W. Moebs and OpenStax contributors"
+      }
+    ],
+    [
+      "Market Entry",
+      5,
+      1,
+      "A challenger may stay out for zero or pay 5 to enter. After entry, the incumbent can fight for a gross payoff of 4 to each firm or accommodate for 10 each. Under backward induction, what net payoff does the challenger earn?",
+      5,
+      "credits",
+      "The incumbent moves after the entry fee has been paid.",
+      "Entry payoff = gross payoff − sunk cost",
+      "The incumbent prefers 10 to 4 and accommodates.|Entry therefore pays 10 − 5 = 5. That beats staying out.",
+      "Backward induction",
+      "Backward_induction",
+      {
+        "key": "mit/mit15_025s15_problemset2/Set 2 · 1(b)",
+        "name": "MIT OCW",
+        "link": "https://ocw.mit.edu/courses/15-025-game-theory-for-strategic-advantage-spring-2015/MIT15_025S15_ProblemSet2.pdf#page=1",
+        "where": "15.025 · Set 2 · 1(b)",
+        "credit": "Alessandro Bonatti"
+      }
+    ],
+    [
+      "Independent Matrix Entries",
+      10,
+      1,
+      "How many entries can you independently choose in a real four-by-four skew-symmetric matrix?",
+      6,
+      "entries",
+      "Which entries must be zero?",
+      "Aᵀ = −A",
+      "The diagonal entries equal their own negatives, so they are zero.|The entries above the diagonal determine those below. Count 3 + 2 + 1 free entries.",
+      "Skew symmetry",
+      "Skew-symmetric_matrix",
+      {
+        "key": "mit/mit18_06scf11_ses1-5prob/Session 5 · 5.2(b)",
+        "name": "MIT OCW",
+        "link": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/32b9793a7998e09296cd6234fe7e9017_MIT18_06SCF11_Ses1.5prob.pdf#page=1",
+        "where": "18.06SC · Session 5 · 5.2(b)",
+        "credit": "Gilbert Strang"
+      }
     ],
     [
       "Seismic Energy Ratio · 28 Dec 2026",
