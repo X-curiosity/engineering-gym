@@ -27,6 +27,8 @@ class Puzzles(unittest.TestCase):
             math.log(10)/math.hypot(math.log(10),math.pi), 30, 7, 2.7, 1/3, 1.64/.36**3]
         self.assertEqual(len(seed),len(expected))
         for row,value in zip(seed, expected):
+            for step in row[8].split('|'):
+                self.assertTrue(step.endswith('.'), row[0])
             if value is None:
                 self.assertEqual(row[5], 'proof')
                 self.assertGreaterEqual(len(row[8].split('|')),3)
